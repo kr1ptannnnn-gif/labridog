@@ -1,6 +1,10 @@
 // Платформа VK Mini Apps: VK Bridge, реклама, сохранения, покупки за голоса.
 // Вне ВКонтакте (локально) всё мягко отключается — игра работает на localStorage.
 
+// Покупки за голоса выключены: для них нужен кабинет выплат и сервер
+// платёжных уведомлений. Включите true, когда появится сервер.
+const IAP_ENABLED = false;
+
 const INTERSTITIAL_COOLDOWN = 60; // секунд между межстраничными роликами
 const CLOUD_FLUSH_DELAY = 1200; // склейка частых сохранений
 
@@ -79,7 +83,7 @@ export const Platform = {
       });
     } catch (e) { /* ignore */ }
 
-    this.catalog = CATALOG.map((item) => ({ ...item }));
+    this.catalog = IAP_ENABLED ? CATALOG.map((item) => ({ ...item })) : [];
     this.prepareRewarded();
 
     return true;
@@ -206,7 +210,7 @@ export const Platform = {
   //  Покупки за голоса
   // ------------------------------------------------------------------
   async initPayments() {
-    this.catalog = CATALOG.map((item) => ({ ...item }));
+    this.catalog = IAP_ENABLED ? CATALOG.map((item) => ({ ...item })) : [];
     return this.catalog.length > 0;
   },
 
