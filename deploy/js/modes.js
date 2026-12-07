@@ -1,0 +1,68 @@
+// Четыре режима игры.
+
+export const MODES = [
+  {
+    id: 'classic',
+    name: 'Классика',
+    tagline: 'Спокойный лабиринт',
+    desc: 'Три жизни, шипы по таймеру. Спокойный способ познакомиться с игрой.',
+    rules: ['3 жизни', 'шипы по таймеру', 'очки ×1'],
+    lives: 3,
+    extraTraps: 0,
+    extraGuns: 0,
+    scoreMult: 1.0,
+    timer: null,
+    fog: false,
+    color: '#ffc45c',
+    icon: 'heart',
+  },
+  {
+    id: 'sprint',
+    name: 'Спринт',
+    tagline: 'Успей до флажка',
+    desc: 'На каждый уровень даётся время. Шипы и пули отнимают секунды, а не жизнь.',
+    rules: ['45 сек на уровень', 'шип −10 сек', 'очки ×1.5'],
+    lives: 3,
+    extraTraps: 1,
+    extraGuns: 1,
+    scoreMult: 1.5,
+    timer: 45,
+    fog: false,
+    color: '#6ec8eb',
+    icon: 'clock',
+  },
+  {
+    id: 'hardcore',
+    name: 'Хардкор',
+    tagline: 'Одна жизнь',
+    desc: 'Один шип — и забег окончен. Ловушек больше, зато и очков вдвое.',
+    rules: ['1 жизнь', '+3 ловушки', 'очки ×2'],
+    lives: 1,
+    extraTraps: 3,
+    extraGuns: 2,
+    scoreMult: 2.0,
+    timer: null,
+    fog: false,
+    color: '#eb6060',
+    icon: 'bolt',
+  },
+  {
+    id: 'night',
+    name: 'Ночная охота',
+    tagline: 'Только фонарик',
+    desc: 'Видно лишь то, что рядом. Флажок слабо светится в темноте — идите на него.',
+    rules: ['видно ~4 клетки', '2 жизни', 'очки ×1.7'],
+    lives: 2,
+    extraTraps: 2,
+    extraGuns: 1,
+    scoreMult: 1.7,
+    timer: null,
+    fog: true,
+    color: '#9682f5',
+    icon: 'moon',
+  },
+];
+
+export function getMode(id) {
+  return MODES.find((m) => m.id === id) || MODES[0];
+}
